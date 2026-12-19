@@ -1,6 +1,6 @@
 # ToolNest
 
-15 everyday utilities built with React, TypeScript and Vite. Switch between Hindi and English, save favorites and choose a dark or light theme.
+16 everyday utilities built with React, TypeScript and Vite. Switch between Hindi and English, save favorites and choose a dark or light theme.
 
 ![ToolNest home screen](preview.png)
 

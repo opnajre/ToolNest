@@ -338,3 +338,19 @@ pre {
     background: white;
   }
 }
+
+.privacy-cleaner label,
+.privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.privacy-cleaner canvas {
+  max-width: 100%;
+  max-height: 50dvh;
+  touch-action: none;
+  cursor: crosshair;
+}
+.privacy-actions {
+  margin-top: 12px;
+}

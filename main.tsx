@@ -27,7 +27,9 @@ import {
   Braces,
   Link,
   Palette,
+  Shield,
 } from "lucide-react";
+import { PrivacyCleaner } from "./PrivacyCleaner";
 import Markdown from "react-markdown";
 import "./style.css";
 const labels = [
@@ -129,6 +131,12 @@ const tools = [
     1,
     "Color Converter|रंग कन्वर्टर",
     "Convert HEX colors to RGB|HEX रंग को RGB में बदलें",
+  ],
+  [
+    Shield,
+    1,
+    "Screenshot Privacy Cleaner|स्क्रीनशॉट से निजी जानकारी छुपाएं",
+    "Cover sensitive details before sharing|शेयर करने से पहले निजी जानकारी ढकें",
   ],
 ] as const;
 function App() {
@@ -464,137 +472,141 @@ function Panel({
         <X />
       </button>
       <h2>{t(tools[id][2])}</h2>
-      <form
-        onChange={() => O("")}
-        onSubmit={(e) => {
-          e.preventDefault();
-          run(new FormData(e.currentTarget));
-        }}
-      >
-        {[1, 2, 4, 10, 11].includes(id) && (
-          <input
-            required
-            type="file"
-            name="files"
-            multiple={id === 2 || id === 4}
-            accept={id === 2 ? "application/pdf" : "image/*"}
-          />
-        )}
-        {[0, 6, 7, 8, 10, 12, 13].includes(id) && (
-          <textarea
-            required
-            placeholder={t(
-              id === 10 ? "Headline|शीर्षक" : "Enter text...|यहां लिखें...",
-            )}
-            value={v}
-            onChange={(e) => V(e.target.value)}
-          />
-        )}
-        {id === 13 && (
-          <label>
-            {t("Mode|मोड")}
-            <select name="mode">
-              <option value="encode">{t("Encode|एन्कोड")}</option>
-              <option value="decode">{t("Decode|डीकोड")}</option>
-            </select>
-          </label>
-        )}
-        {id === 14 && (
-          <label>
-            {t("Color|रंग")}
-            <input type="color" name="color" defaultValue="#6048df" />
-          </label>
-        )}
-        {id === 1 && number("quality", "Quality %|गुणवत्ता %", 70, 1, 100)}
-        {id === 3 && number("length", "Length|लंबाई", 20, 12, 128)}
-        {id === 5 && (
-          <>
-            {number("amount", "Loan ₹|लोन ₹", 100000, 1)}
-            {number("rate", "Annual %|वार्षिक %", 10, 0, 100, 0.01)}
-            {number("months", "Months|महीने", 12, 1, 600)}
-          </>
-        )}
-        {id === 6 && (
-          <p>
-            {v.trim() ? v.trim().split(/\s+/).length : 0} {t("words|शब्द")} ·{" "}
-            {Array.from(v).length} {t("characters|अक्षर")}
-          </p>
-        )}
-        {id === 8 && (
-          <Markdown
-            skipHtml
-            allowedElements={[
-              "p",
-              "h1",
-              "h2",
-              "h3",
-              "ul",
-              "ol",
-              "li",
-              "strong",
-              "em",
-              "pre",
-              "code",
-              "blockquote",
-              "hr",
-            ]}
-          >
-            {v}
-          </Markdown>
-        )}
-        {print &&
-          [
-            "Name|नाम",
-            "Contact|संपर्क",
-            "Summary|परिचय",
-            "Experience|अनुभव",
-            "Education|शिक्षा",
-            "Skills|कौशल",
-          ].map((s, i) => (
-            <div key={s}>
-              <h3>{t(s)}</h3>
-              <div contentEditable className={"field f" + i} />
-            </div>
-          ))}
-        {id === 11 && (
-          <>
-            <p>
-              {t(
-                "Removes all pixels matching the top-left corner.|ऊपर बाएं कोने से मिलते सभी रंग हटेंगे।",
+      {id === tools.length - 1 ? (
+        <PrivacyCleaner t={t} />
+      ) : (
+        <form
+          onChange={() => O("")}
+          onSubmit={(e) => {
+            e.preventDefault();
+            run(new FormData(e.currentTarget));
+          }}
+        >
+          {[1, 2, 4, 10, 11].includes(id) && (
+            <input
+              required
+              type="file"
+              name="files"
+              multiple={id === 2 || id === 4}
+              accept={id === 2 ? "application/pdf" : "image/*"}
+            />
+          )}
+          {[0, 6, 7, 8, 10, 12, 13].includes(id) && (
+            <textarea
+              required
+              placeholder={t(
+                id === 10 ? "Headline|शीर्षक" : "Enter text...|यहां लिखें...",
               )}
-            </p>
-            {number("tol", "Tolerance|रंग का अंतर", 35, 0, 440)}
-          </>
-        )}
-        {actions[id] && (
-          <button className="active" disabled={busy}>
-            {busy ? "…" : t(actions[id])}
-          </button>
-        )}
-        {id === 7 && (
-          <button type="button" onClick={() => speechSynthesis.cancel()}>
-            {t("Stop|रोकें")}
-          </button>
-        )}
-        {err}
-        {out &&
-          ([0, 1, 2, 4, 10, 11].includes(id) && out.startsWith("data:") ? (
+              value={v}
+              onChange={(e) => V(e.target.value)}
+            />
+          )}
+          {id === 13 && (
+            <label>
+              {t("Mode|मोड")}
+              <select name="mode">
+                <option value="encode">{t("Encode|एन्कोड")}</option>
+                <option value="decode">{t("Decode|डीकोड")}</option>
+              </select>
+            </label>
+          )}
+          {id === 14 && (
+            <label>
+              {t("Color|रंग")}
+              <input type="color" name="color" defaultValue="#6048df" />
+            </label>
+          )}
+          {id === 1 && number("quality", "Quality %|गुणवत्ता %", 70, 1, 100)}
+          {id === 3 && number("length", "Length|लंबाई", 20, 12, 128)}
+          {id === 5 && (
             <>
-              {out.startsWith("data:image") && <img src={out} />}
-              <a
-                download={
-                  "ToolNest." +
-                  (id === 1 ? "jpg" : [2, 4].includes(id) ? "pdf" : "png")
-                }
-                href={out}
-              >
-                {t("Download|डाउनलोड")}
-              </a>
+              {number("amount", "Loan ₹|लोन ₹", 100000, 1)}
+              {number("rate", "Annual %|वार्षिक %", 10, 0, 100, 0.01)}
+              {number("months", "Months|महीने", 12, 1, 600)}
             </>
-          ) : (
-            <output style={{ whiteSpace: "pre-wrap" }}>{out}</output>
-          ))}
-      </form>
+          )}
+          {id === 6 && (
+            <p>
+              {v.trim() ? v.trim().split(/\s+/).length : 0} {t("words|शब्द")} ·{" "}
+              {Array.from(v).length} {t("characters|अक्षर")}
+            </p>
+          )}
+          {id === 8 && (
+            <Markdown
+              skipHtml
+              allowedElements={[
+                "p",
+                "h1",
+                "h2",
+                "h3",
+                "ul",
+                "ol",
+                "li",
+                "strong",
+                "em",
+                "pre",
+                "code",
+                "blockquote",
+                "hr",
+              ]}
+            >
+              {v}
+            </Markdown>
+          )}
+          {print &&
+            [
+              "Name|नाम",
+              "Contact|संपर्क",
+              "Summary|परिचय",
+              "Experience|अनुभव",
+              "Education|शिक्षा",
+              "Skills|कौशल",
+            ].map((s, i) => (
+              <div key={s}>
+                <h3>{t(s)}</h3>
+                <div contentEditable className={"field f" + i} />
+              </div>
+            ))}
+          {id === 11 && (
+            <>
+              <p>
+                {t(
+                  "Removes all pixels matching the top-left corner.|ऊपर बाएं कोने से मिलते सभी रंग हटेंगे।",
+                )}
+              </p>
+              {number("tol", "Tolerance|रंग का अंतर", 35, 0, 440)}
+            </>
+          )}
+          {actions[id] && (
+            <button className="active" disabled={busy}>
+              {busy ? "…" : t(actions[id])}
+            </button>
+          )}
+          {id === 7 && (
+            <button type="button" onClick={() => speechSynthesis.cancel()}>
+              {t("Stop|रोकें")}
+            </button>
+          )}
+          {err}
+          {out &&
+            ([0, 1, 2, 4, 10, 11].includes(id) && out.startsWith("data:") ? (
+              <>
+                {out.startsWith("data:image") && <img src={out} />}
+                <a
+                  download={
+                    "ToolNest." +
+                    (id === 1 ? "jpg" : [2, 4].includes(id) ? "pdf" : "png")
+                  }
+                  href={out}
+                >
+                  {t("Download|डाउनलोड")}
+                </a>
+              </>
+            ) : (
+              <output style={{ whiteSpace: "pre-wrap" }}>{out}</output>
+            ))}
+        </form>
+      )}
     </dialog>
   );
 }
