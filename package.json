@@ -1,0 +1,32 @@
+{
+  "name": "toolnest",
+  "version": "1.0.0",
+  "description": "12 browser utilities in English and Hindi",
+  "scripts": {
+    "test": "node test.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build --base=./",
+    "offline": "node offline.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
