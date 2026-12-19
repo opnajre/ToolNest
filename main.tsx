@@ -28,7 +28,12 @@ import {
   Link,
   Palette,
   Shield,
+  Receipt,
+  Tag,
+  CalendarDays,
+  Fuel,
 } from "lucide-react";
+import { DailyCalculator, type CalculatorKind } from "./DailyCalculator";
 import { PrivacyCleaner } from "./PrivacyCleaner";
 import Markdown from "react-markdown";
 import "./style.css";
@@ -138,7 +143,37 @@ const tools = [
     "Screenshot Privacy Cleaner|स्क्रीनशॉट से निजी जानकारी छुपाएं",
     "Cover sensitive details before sharing|शेयर करने से पहले निजी जानकारी ढकें",
   ],
+  [
+    Receipt,
+    4,
+    "Bill Splitter|बिल बांटें",
+    "Split a bill down to the last paisa|बिल का सटीक बंटवारा करें",
+  ],
+  [
+    Tag,
+    4,
+    "Discount Calculator|छूट कैलकुलेटर",
+    "Check the sale price and savings|छूट के बाद की कीमत और बचत देखें",
+  ],
+  [
+    CalendarDays,
+    4,
+    "Date Calculator|तारीख कैलकुलेटर",
+    "Count the days between two dates|दो तारीखों के बीच दिन गिनें",
+  ],
+  [
+    Fuel,
+    4,
+    "Fuel Cost Calculator|ईंधन खर्च कैलकुलेटर",
+    "Estimate fuel needed and trip cost|यात्रा का ईंधन और खर्च निकालें",
+  ],
 ] as const;
+const dailyCalculators: Partial<Record<number, CalculatorKind>> = {
+  16: "bill",
+  17: "discount",
+  18: "dates",
+  19: "fuel",
+};
 function App() {
   const [hi, H] = state(localStorage.lang === "hi"),
     [dark, D] = state(localStorage.theme === "dark"),
@@ -472,7 +507,9 @@ function Panel({
         <X />
       </button>
       <h2>{t(tools[id][2])}</h2>
-      {id === tools.length - 1 ? (
+      {dailyCalculators[id] ? (
+        <DailyCalculator kind={dailyCalculators[id]} t={t} />
+      ) : id === 15 ? (
         <PrivacyCleaner t={t} />
       ) : (
         <form
