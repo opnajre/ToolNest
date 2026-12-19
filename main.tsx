@@ -24,6 +24,9 @@ import {
   Image,
   Type,
   Wrench,
+  Braces,
+  Link,
+  Palette,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import "./style.css";
@@ -109,6 +112,24 @@ const tools = [
     "Background Remover|बैकग्राउंड हटाएं",
     "Remove a solid background color|एक रंग का बैकग्राउंड हटाएं",
   ],
+  [
+    Braces,
+    3,
+    "JSON Formatter|JSON फ़ॉर्मैटर",
+    "Format and validate JSON|JSON सजाएं और जांचें",
+  ],
+  [
+    Link,
+    4,
+    "URL Encoder|URL एन्कोडर",
+    "Encode or decode URL components|URL के हिस्से एन्कोड या डीकोड करें",
+  ],
+  [
+    Palette,
+    1,
+    "Color Converter|रंग कन्वर्टर",
+    "Convert HEX colors to RGB|HEX रंग को RGB में बदलें",
+  ],
 ] as const;
 function App() {
   const [hi, H] = state(localStorage.lang === "hi"),
@@ -160,7 +181,7 @@ function App() {
           </h1>
           <p>
             {t(
-              "12 handy tools that run in your browser. No sign-up required.|12 आसान टूल सीधे ब्राउज़र में। बिना लॉगिन के।",
+              `${tools.length} handy tools that run in your browser. No sign-up required.|${tools.length} आसान टूल सीधे ब्राउज़र में। बिना लॉगिन के।`,
             )}
           </p>
           <label>
@@ -262,6 +283,31 @@ function Panel({
     O("");
     B(true);
     try {
+      if (id === 12) {
+        try {
+          O(JSON.stringify(JSON.parse(v), null, 2));
+        } catch {
+          E(t("Enter valid JSON.|मान्य JSON डालें।"));
+        }
+      }
+      if (id === 13) {
+        try {
+          O(
+            f.get("mode") === "decode"
+              ? decodeURIComponent(v)
+              : encodeURIComponent(v),
+          );
+        } catch {
+          E(t("Invalid URL encoding.|URL एन्कोडिंग अमान्य है।"));
+        }
+      }
+      if (id === 14) {
+        const hex = String(f.get("color"));
+        const [r, g, b] = [1, 3, 5].map((start) =>
+          parseInt(hex.slice(start, start + 2), 16),
+        );
+        O(`${hex.toUpperCase()} · rgb(${r}, ${g}, ${b})`);
+      }
       const num = (k: string) => Number(f.get(k)),
         files = f.getAll("files") as File[];
       if (id === 0)
@@ -396,6 +442,9 @@ function Panel({
     "Print / Save PDF|प्रिंट / PDF",
     "Design|बनाएं",
     "Remove|हटाएं",
+    "Format JSON|JSON सजाएं",
+    "Convert URL|URL बदलें",
+    "Convert Color|रंग बदलें",
   ];
   return (
     <dialog
@@ -431,7 +480,7 @@ function Panel({
             accept={id === 2 ? "application/pdf" : "image/*"}
           />
         )}
-        {[0, 6, 7, 8, 10].includes(id) && (
+        {[0, 6, 7, 8, 10, 12, 13].includes(id) && (
           <textarea
             required
             placeholder={t(
@@ -440,6 +489,21 @@ function Panel({
             value={v}
             onChange={(e) => V(e.target.value)}
           />
+        )}
+        {id === 13 && (
+          <label>
+            {t("Mode|मोड")}
+            <select name="mode">
+              <option value="encode">{t("Encode|एन्कोड")}</option>
+              <option value="decode">{t("Decode|डीकोड")}</option>
+            </select>
+          </label>
+        )}
+        {id === 14 && (
+          <label>
+            {t("Color|रंग")}
+            <input type="color" name="color" defaultValue="#6048df" />
+          </label>
         )}
         {id === 1 && number("quality", "Quality %|गुणवत्ता %", 70, 1, 100)}
         {id === 3 && number("length", "Length|लंबाई", 20, 12, 128)}
@@ -514,7 +578,7 @@ function Panel({
         )}
         {err}
         {out &&
-          (out.startsWith("data:") ? (
+          ([0, 1, 2, 4, 10, 11].includes(id) && out.startsWith("data:") ? (
             <>
               {out.startsWith("data:image") && <img src={out} />}
               <a
@@ -528,7 +592,7 @@ function Panel({
               </a>
             </>
           ) : (
-            <output>{out}</output>
+            <output style={{ whiteSpace: "pre-wrap" }}>{out}</output>
           ))}
       </form>
     </dialog>
